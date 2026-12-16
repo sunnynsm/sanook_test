@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#a00f0c" />
+  <title>Sanook — Chilli Garlic Crisp</title>
+  <link rel="preload" as="image" href="/frames/0001.webp" />
+  <!-- Пока не стартовало интро, интерфейс скрыт: экран просто красный -->
+  <script>document.documentElement.classList.add('is-intro')</script>
+</head>
+<body>
+  <div class="page">
+
+    <!-- ===== Прелоадер: красный экран + счётчик загрузки кадров ===== -->
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="loader__count"><span class="loader__num">0</span><span class="loader__pct">%</span></div>
+      <div class="loader__bar"><i></i></div>
+    </div>
+
+    <!-- ===== Навигация ===== -->
+    <header class="nav" id="nav">
+      <button class="nav__menu" type="button" aria-label="Menu">
+        <span></span><span></span>
+      </button>
+      <a class="nav__logo" href="#" data-chars>sanook</a>
+      <a class="nav__cart" href="#" aria-label="Cart, 0 items">
+        <span class="nav__cart-label">Cart</span>
+        <span class="nav__cart-count">0</span>
+      </a>
+    </header>
+
+    <main>
+      <!-- ===== История на видео (sticky + canvas) ===== -->
+      <section class="story" id="story" aria-label="Sanook story">
+        <div class="story__stage">
+          <!-- Видео живёт в «окне»: на старте окно закрыто, фон — чистый красный -->
+          <div class="story__media" aria-hidden="true">
+            <canvas class="story__canvas" id="story-canvas"></canvas>
+            <div class="story__scrim story__scrim--top"></div>
+            <div class="story__scrim story__scrim--bottom"></div>
+          </div>
+          <div class="story__ring" aria-hidden="true"></div>
+
+          <!-- Сцена 1 — Hero (статичный красный фон) -->
+          <div class="scene scene--hero" data-scene="hero">
+            <div class="hero__badge-wrap">
+              <div class="badge" aria-hidden="true">
+                <svg class="badge__text" viewBox="0 0 200 200">
+                  <defs><path id="badge-path-hero" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs>
+                  <text><textPath href="#badge-path-hero" textLength="486">Authentic Thai heat • Unreal crunch • No oily mess •</textPath></text>
+                </svg>
+                <svg class="badge__flame" viewBox="0 0 40 52"><path d="M20 1c3 9 15 17 15 30a15 15 0 0 1-30 0c0-6 3-11 7-15 0 5 2 8 5 9-1-9 1-17 3-24z" /></svg>
+              </div>
+            </div>
+            <div class="scene__body">
+              <h1 class="hero__title">
+                <span class="display display--xxl" data-chars>Life’s too</span>
+                <span class="display display--xxl" data-chars>short for</span>
+                <span class="hero__tag-wrap">
+                  <span class="tag tag--cream tag--tilt-l"><span class="display display--xxl" data-chars>Boring food</span></span>
+                </span>
+              </h1>
+              <div class="hero__sub">
+                <p class="display display--m">Authentic Thai heat.</p>
+                <p class="display display--m">Unreal crunch. No oily mess.</p>
+              </div>
+              <div class="hero__cta"><a class="btn btn--cream" href="#shop">Get it now</a></div>
+            </div>
+          </div>
+
+          <!-- Сцена 2 — The original -->
+          <div class="scene scene--split" data-scene="original">
+            <div class="scene__top scene__center">
+              <p class="display display--l">The original</p>
+              <span class="tag tag--cream"><span class="display display--xl">Thai dry-crisp</span></span>
+            </div>
+            <div class="scene__bottom">
+              <p class="display display--l">More crunch.</p>
+              <p class="display display--l">More heat.</p>
+              <p class="display display--l">Less oil.</p>
+            </div>
+          </div>
+
+          <!-- Сцена 3 — финал: сверху «Turn it up…», снизу «Need some fire?» на одном кадре -->
+          <div class="scene scene--split scene--final" data-scene="up">
+            <div class="scene__top scene__center up__stack">
+              <p class="display display--l up__line">Turn it up</p>
+              <p class="display display--l up__line">Spice it up</p>
+              <p class="display display--l up__line">Level it up</p>
+              <svg class="knockout" viewBox="0 0 583 138" role="img" aria-label="Sanook it up">
+                <defs>
+                  <mask id="ko-up" maskUnits="userSpaceOnUse" x="0" y="0" width="583" height="138">
+                    <rect width="583" height="138" fill="#fff" />
+                    <text x="291.5" y="114" text-anchor="middle" textLength="523" lengthAdjust="spacingAndGlyphs" fill="#000">SANOOK IT UP</text>
+                  </mask>
+                </defs>
+                <rect width="583" height="138" class="ko-fill" mask="url(#ko-up)" />
+              </svg>
+            </div>
+            <div class="scene__bottom scene__center">
+              <p class="display display--l">Need some fire?</p>
+              <p class="display display--xl fire__big" data-chars>Sanook it!</p>
+              <div class="fire__cta">
+                <a class="btn btn--cream" href="#shop">Get it now</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="story__hint" aria-hidden="true">
+            <span>Scroll</span>
+            <i></i>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Бегущая строка ===== -->
+      <div class="marquee marquee--cream" aria-hidden="true">
+        <div class="marquee__track" data-text="More crunch. More heat. Less oil."></div>
+      </div>
+
+      <!-- ===== Think you know chili crisp? ===== -->
+      <section class="know reveal-group">
+        <h2 class="know__title">
+          <span class="display display--l reveal">Think you know</span>
+          <span class="display display--xxl reveal">Chili crisp?</span>
+        </h2>
+        <div class="know__card reveal">
+          <p class="display display--m know__card-title">Most chili crisp products start with oil</p>
+          <div class="know__media">
+            <div class="ph ph--multiply" data-ph="img/jar-oil.png">
+              <img src="/img/jar-oil.png" alt="A jar of oily chili crisp" loading="lazy" />
+            </div>
+            <span class="pill know__pill know__pill--1">Oily and greasy</span>
+            <span class="pill know__pill know__pill--2">Subtle flavor</span>
+            <span class="pill know__pill know__pill--3">More oil, less goodness</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Why everyone's hooked ===== -->
+      <section class="hooked reveal-group" id="hooked">
+        <h2 class="hooked__title">
+          <span class="display display--xl reveal">Why everyone’s</span>
+          <span class="display display--xl reveal">hooked on</span>
+          <svg class="knockout knockout--sm reveal" viewBox="0 0 311 115" role="img" aria-label="Sanook">
+            <defs>
+              <mask id="ko-hooked" maskUnits="userSpaceOnUse" x="0" y="0" width="311" height="115">
+                <rect width="311" height="115" fill="#fff" />
+                <text x="155.5" y="94" text-anchor="middle" textLength="248" lengthAdjust="spacingAndGlyphs" fill="#000">SANOOK</text>
+              </mask>
+            </defs>
+            <rect width="311" height="115" class="ko-fill" mask="url(#ko-hooked)" />
+          </svg>
+        </h2>
+        <div class="hooked__rail" tabindex="0" data-lenis-prevent-touch aria-label="Customer photos">
+          <figure class="hooked__item ph" data-ph="img/hooked-1.jpg"><img src="/img/hooked-1.jpg" alt="Chef adding Sanook to a dish" loading="lazy" /></figure>
+          <figure class="hooked__item hooked__item--sm ph" data-ph="img/hooked-2.jpg"><img src="/img/hooked-2.jpg" alt="Guest with Sanook at a restaurant" loading="lazy" /></figure>
+          <figure class="hooked__item ph" data-ph="img/hooked-3.jpg"><img src="/img/hooked-3.jpg" alt="Guest holding a Sanook sachet" loading="lazy" /></figure>
+          <figure class="hooked__item hooked__item--sm ph" data-ph="img/hooked-2.jpg"><img src="/img/hooked-2.jpg" alt="" loading="lazy" /></figure>
+          <figure class="hooked__item ph" data-ph="img/hooked-3.jpg"><img src="/img/hooked-3.jpg" alt="" loading="lazy" /></figure>
+        </div>
+        <a class="btn btn--cream reveal" href="#">Watch all</a>
+      </section>
+
+      <div class="marquee marquee--red" aria-hidden="true">
+        <div class="marquee__track" data-text="Sanook someone"></div>
+      </div>
+
+      <!-- ===== Sanook someone ===== -->
+      <section class="share reveal-group">
+        <p class="display display--l share__kicker reveal">Know someone</p>
+        <h2 class="share__title">
+          <span class="display display--xl reveal">Stuck eating</span>
+          <span class="display display--xl reveal">boring food?</span>
+          <span class="tag tag--red tag--tilt-s reveal"><span class="display display--xl">Sanook someone</span></span>
+        </h2>
+        <div class="share__text reveal">
+          <p>Send a free Sanook sample to a friend, coworker, family member, or fellow food lover</p>
+          <p>Because life’s too short for boring food</p>
+        </div>
+        <a class="btn btn--red btn--lg reveal" href="#">Send free sample</a>
+        <div class="share__packs reveal" aria-hidden="true">
+          <div class="pack pack--1 ph" data-ph="img/package.png"><img src="/img/package.png" alt="" loading="lazy" /></div>
+          <div class="pack pack--2 ph" data-ph="img/package.png"><img src="/img/package.png" alt="" loading="lazy" /></div>
+          <div class="pack pack--3 ph" data-ph="img/package.png"><img src="/img/package.png" alt="" loading="lazy" /></div>
+          <div class="pack pack--4 ph" data-ph="img/package.png"><img src="/img/package.png" alt="" loading="lazy" /></div>
+        </div>
+      </section>
+
+      <div class="marquee marquee--red" aria-hidden="true">
+        <div class="marquee__track marquee__track--reverse" data-text="Sanook someone"></div>
+      </div>
+    </main>
+
+    <!-- ===== Футер ===== -->
+    <footer class="footer reveal-group">
+      <p class="footer__hashtag" data-chars>#sanooksomeone</p>
+      <div class="footer__try">
+        <p class="display display--l reveal">Authentic Thai heat.<br />Unreal crunch.<br />No oily mess.</p>
+        <a class="btn btn--cream reveal" href="#shop">Try Sanook</a>
+      </div>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="#">Shop</a>
+        <a href="#">About us</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#hooked">Hooked</a>
+        <a href="#">Contact us</a>
+        <a href="#">Terms of Use</a>
+      </nav>
+      <p class="footer__copy">Copyright © 2026 Sanook — All rights reserved</p>
+    </footer>
+
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

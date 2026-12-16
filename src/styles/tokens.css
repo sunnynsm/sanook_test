@@ -1,0 +1,26 @@
+/* Дизайн-токены из Figma (Sanook home — Desktop, 359:103) */
+:root {
+  --red: #a00f0c;          /* основной фон */
+  --red-accent: #bf1f17;   /* кнопки, текст на светлом */
+  --red-deep: #6e0705;     /* тени, затемнения */
+  --cream: #f3eadb;
+  --peach: #ffd897;
+
+  /* В макете — Alternate Gothic No2 D. League Gothic — её бесплатная версия. */
+  --font-display: "League Gothic", "Alternate Gothic No2 D", "Oswald", Impact, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Типографика, база — экран 390px */
+  --fs-xxl: clamp(64px, 21vw, 118px);
+  --fs-xl: clamp(48px, 15vw, 84px);
+  --fs-l: clamp(32px, 9.5vw, 52px);
+  --fs-m: clamp(24px, 6.8vw, 36px);
+  --fs-body: 16px;
+
+  --pad: clamp(20px, 5.5vw, 32px);
+  --nav-h: 60px;
+  --page-max: 560px;
+  --radius: 20px;
+
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}

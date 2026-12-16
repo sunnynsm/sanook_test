@@ -1,0 +1,261 @@
+/* ================= Навигация ================= */
+.nav {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100%, var(--page-max));
+  height: var(--nav-h);
+  padding: 0 var(--pad);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  color: var(--cream);
+  transition: background-color .35s ease, box-shadow .35s ease;
+}
+.nav--solid { background: var(--red); box-shadow: 0 1px 0 rgba(243, 234, 219, .12); }
+.nav__menu { width: 34px; height: 34px; display: grid; align-content: center; gap: 7px; }
+.nav__menu span { display: block; width: 24px; height: 1.5px; background: currentColor; }
+.nav__logo {
+  display: block;
+  transform-origin: 50% 50%;
+  font-family: var(--font-display);
+  font-size: 34px;
+  line-height: 1;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding-top: 3px;
+}
+.nav__cart { justify-self: end; display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 15px; }
+.nav__cart-count {
+  display: grid; place-items: center;
+  width: 32px; height: 32px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  font-size: 14px;
+}
+
+/* ================= История на видео ================= */
+.story {
+  position: relative;
+  height: 900vh;
+  height: 900svh; /* длина скролла истории; тайминги — в src/scenes.js */
+  background: var(--red);
+}
+.story__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+/* Окно с видео: на старте закрыто (круг 0%), открывается на первом жесте */
+.story__media {
+  position: absolute; inset: 0;
+  overflow: hidden;
+  clip-path: circle(0% at 50% 50%);
+  will-change: clip-path;
+  background: var(--red-deep);
+}
+.story__canvas { position: absolute; inset: 0; width: 100%; height: 100%; background: url("/poster.jpg") center / cover; transform-origin: 50% 50%; }
+.story__ring {
+  position: absolute; z-index: 1;
+  left: 50%; top: 50%;
+  width: 0; height: 0;
+  transform: translate(-50%, -50%);
+  border: 1.5px solid var(--cream);
+  border-radius: 50%;
+  pointer-events: none;
+  visibility: hidden;
+}
+.story__scrim { position: absolute; left: 0; right: 0; pointer-events: none; }
+.story__scrim--top {
+  top: 0; height: 46%;
+  background: linear-gradient(to bottom, rgba(70, 5, 4, .72), rgba(70, 5, 4, .28) 55%, transparent);
+}
+.story__scrim--bottom {
+  bottom: 0; height: 52%;
+  background: linear-gradient(to top, rgba(80, 6, 4, .88), rgba(80, 6, 4, .45) 50%, transparent);
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(var(--nav-h) + 20px) var(--pad) calc(32px + var(--safe-b));
+  pointer-events: none;
+  visibility: hidden; /* GSAP включает нужную сцену */
+}
+.scene a { pointer-events: auto; }
+.scene__center { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.scene__top, .scene__bottom { display: flex; flex-direction: column; gap: .1em; }
+.scene__center .tag { margin-top: 10px; }
+
+/* Сцена 1 — hero */
+.scene--hero { visibility: visible; justify-content: flex-end; padding-bottom: calc(88px + var(--safe-b)); }
+.hero__title { display: flex; flex-direction: column; align-items: flex-start; }
+.hero__tag-wrap { display: block; margin: 14px 0 0 -10px; }
+.hero__sub { margin-top: 34px; }
+.hero__cta { margin-top: 22px; }
+
+/* Вращающийся бейдж (круговой текст) */
+.hero__badge-wrap {
+  position: absolute;
+  top: calc(var(--nav-h) + 4.5vh);
+  right: var(--pad);
+}
+.badge { position: relative; width: clamp(104px, 30vw, 140px); aspect-ratio: 1; color: var(--cream); }
+.badge__text { width: 100%; height: 100%; animation: spin 18s linear infinite; overflow: visible; }
+.badge__text text {
+  fill: currentColor;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 15.5px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.badge__flame { position: absolute; left: 50%; top: 50%; width: 26%; transform: translate(-50%, -54%); fill: currentColor; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Прелоадер: только счётчик и линия — фон и так красный */
+.loader {
+  position: fixed; z-index: 60;
+  left: 50%; bottom: calc(28px + var(--safe-b));
+  transform: translateX(-50%);
+  width: min(100% - 2 * var(--pad), var(--page-max) - 2 * var(--pad));
+  pointer-events: none;
+  visibility: hidden;
+}
+.loader__count { font-family: var(--font-display); font-size: 56px; line-height: .9; display: flex; align-items: flex-start; gap: 4px; }
+.loader__pct { font-size: 22px; padding-top: 4px; opacity: .7; }
+.loader__bar { margin-top: 10px; height: 2px; background: rgba(243, 234, 219, .2); }
+.loader__bar i { display: block; height: 100%; background: var(--cream); transform: scaleX(0); transform-origin: left; }
+
+/* До старта интро интерфейс спрятан */
+.is-intro .nav, .is-intro .scene--hero, .is-intro .story__hint { visibility: hidden; }
+
+/* Сцена 4: строки с контуром — когда заливка уходит, остаётся обводка */
+.up__line .line__in { -webkit-text-stroke: 1.5px var(--cream); }
+.fire__cta { margin-top: 18px; }
+
+/* Сцена 4 */
+.up__stack { gap: 0; }
+.up__stack .knockout { margin-top: 10px; width: min(82%, 330px); }
+
+
+/* Подсказка «скролль» */
+.story__hint {
+  position: absolute; z-index: 3;
+  left: 50%; bottom: calc(22px + var(--safe-b));
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase;
+  opacity: .85;
+}
+.story__hint i {
+  display: block; width: 1.5px; height: 28px;
+  background: linear-gradient(var(--cream), transparent);
+  animation: hint 1.6s ease-in-out infinite;
+  transform-origin: top;
+}
+@keyframes hint { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+
+/* ================= Бегущая строка ================= */
+.marquee { overflow: hidden; height: 36px; display: flex; align-items: center; position: relative; z-index: 3; }
+.marquee--cream { background: var(--cream); color: var(--red); }
+.marquee--red { background: var(--red-accent); color: var(--cream); }
+.marquee__track { display: flex; width: max-content; animation: marquee 22s linear infinite; }
+.marquee__track--reverse { animation-direction: reverse; }
+.marquee__track span {
+  font-family: var(--font-display); font-size: 24px; line-height: 1;
+  text-transform: uppercase; white-space: nowrap; padding: 3px 0 0 .35em;
+}
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ================= Think you know chili crisp? ================= */
+.know { background: var(--cream); color: #a10f0d; padding: 76px var(--pad) 40px; }
+.know__title { display: flex; flex-direction: column; }
+.know__card {
+  margin-top: 36px;
+  background: var(--peach);
+  border-radius: var(--radius);
+  padding: 36px 18px 18px;
+  text-align: center;
+  overflow: hidden;
+}
+.know__card-title { max-width: 250px; margin: 0 auto; }
+.know__media { position: relative; height: 420px; margin-top: 18px; }
+.know__media .ph { position: absolute; left: 50%; top: 0; bottom: 0; width: 72%; transform: translateX(-50%); border-radius: 12px; }
+.ph--multiply img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.know__pill { position: absolute; z-index: 1; }
+.know__pill--1 { left: 0; top: 14%; }
+.know__pill--2 { right: 0; top: 40%; }
+.know__pill--3 { left: 2%; bottom: 14%; }
+
+/* ================= Why everyone's hooked ================= */
+.hooked { background: var(--red); padding: 72px 0 64px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.hooked__title { display: flex; flex-direction: column; align-items: center; padding: 0 var(--pad); }
+.hooked__title .knockout { margin-top: 12px; }
+.hooked__rail {
+  width: 100%;
+  margin: 36px 0 32px;
+  padding: 0 var(--pad);
+  display: flex; align-items: center; gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 var(--pad);
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.hooked__rail::-webkit-scrollbar { display: none; }
+.hooked__item { flex: 0 0 70%; aspect-ratio: 300 / 401; border-radius: var(--radius); scroll-snap-align: start; }
+.hooked__item--sm { flex-basis: 50%; aspect-ratio: 210 / 280; border-radius: 14px; }
+.hooked__item img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ================= Sanook someone ================= */
+.share { background: var(--cream); color: var(--red-accent); padding: 72px var(--pad) 40px; overflow: hidden; }
+.share__title { display: flex; flex-direction: column; align-items: flex-start; margin-top: 6px; }
+.share__title .tag { margin: 16px 0 0 calc(-1 * var(--pad) + 6px); }
+.share__text { margin-top: 30px; display: grid; gap: 14px; font-weight: 500; font-size: 17px; letter-spacing: -0.04em; max-width: 340px; }
+.share .btn { margin-top: 30px; }
+.share__packs {
+  position: relative;
+  margin-top: 44px;
+  height: 440px;
+  background: #a1100d;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.pack { position: absolute; width: 58%; aspect-ratio: 370 / 428; background: transparent; }
+.pack img { width: 100%; height: 100%; object-fit: cover; }
+.pack.is-missing { border-radius: 10px; }
+.pack--1 { left: -16%; top: -6%; transform: rotate(-30deg); }
+.pack--2 { right: -8%; top: -10%; transform: rotate(14deg); }
+.pack--3 { left: 4%; bottom: -8%; transform: rotate(-5deg); }
+.pack--4 { right: -14%; bottom: 6%; transform: rotate(-8deg); }
+
+/* ================= Футер ================= */
+.footer { position: relative; z-index: 3; background: var(--red); padding: 28px var(--pad) calc(24px + var(--safe-b)); overflow: hidden; }
+.footer__hashtag {
+  font-family: var(--font-display);
+  font-size: min(17vw, 95px);
+  line-height: .85;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+  margin: 0 calc(-1 * var(--pad));
+}
+.footer__try { margin-top: 56px; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.footer__links {
+  margin-top: 56px;
+  display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between;
+  row-gap: 18px; column-gap: 12px;
+  font-size: 14px; font-weight: 500;
+}
+.footer__copy { margin-top: 56px; text-align: center; font-size: 10px; letter-spacing: .04em; text-transform: uppercase; opacity: .75; }
